@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>For My Love ❤️</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Quicksand", sans-serif;
+        background: linear-gradient(135deg, #ffd6ec, #e7d6ff, #fff6d6);
+        color: #444;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      /* progress bar */
+
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 6px;
+        background: #ff5fa2;
+        width: 0%;
+        z-index: 1000;
+      }
+
+      /* floating hearts */
+
+      .heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 8s linear infinite;
+        opacity: 0.7;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-120vh);
+        }
+      }
+
+      /* sections */
+
+      section {
+        min-height: 100vh;
+        padding: 80px 20px;
+        text-align: center;
+      }
+
+      /* headings */
+
+      h1 {
+        font-family: "Pacifico", cursive;
+        font-size: 48px;
+        color: #ff5fa2;
+      }
+
+      p {
+        font-size: 20px;
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.7;
+      }
+
+      /* button */
+
+      .btn {
+        margin-top: 30px;
+        padding: 15px 35px;
+        border: none;
+        background: #ff5fa2;
+        color: white;
+        font-size: 18px;
+        border-radius: 40px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        transform: scale(1.1);
+        background: #ff3e8c;
+      }
+
+      /* scroll arrow */
+
+      .scroll-down {
+        font-size: 35px;
+        margin-top: 40px;
+        animation: bounce 1.5s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(10px);
+        }
+      }
+
+      /* cards */
+
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .card {
+        background: white;
+        width: 240px;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: 0.4s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      .message {
+        margin-top: 10px;
+        display: none;
+        color: #666;
+      }
+
+      /* hug */
+
+      .hug {
+        font-size: 120px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .hug:hover {
+        transform: scale(1.2);
+      }
+
+      .hugText {
+        font-size: 24px;
+        margin-top: 20px;
+        display: none;
+      }
+
+      /* promises */
+
+      .promise {
+        background: white;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 20px;
+        max-width: 500px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 1s;
+      }
+
+      .show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* music */
+
+      audio {
+        margin-top: 30px;
+      }
+
+      /* video section */
+
+      #surprise {
+        background: linear-gradient(135deg, #ffe6f3, #f3e6ff);
+      }
+
+      .videoBtn {
+        font-size: 20px;
+        padding: 18px 40px;
+      }
+
+      .videoBox {
+        display: none;
+        margin-top: 40px;
+        animation: fadeIn 1s ease;
+      }
+
+      video {
+        width: 90%;
+        max-width: 700px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      /* download button */
+
+      .downloadBtn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 14px 30px;
+        background: #ff5fa2;
+        color: white;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 18px;
+        transition: 0.3s;
+      }
+
+      .downloadBtn:hover {
+        transform: scale(1.1);
+        background: #ff3e8c;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* responsive */
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 34px;
+        }
+
+        p {
+          font-size: 18px;
+        }
+
+        .card {
+          width: 100%;
+          max-width: 300px;
+        }
+
+        .hug {
+          font-size: 90px;
+        }
+
+        video {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="progress"></div>
+
+    <script>
+      /* floating hearts */
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = 20 + Math.random() * 25 + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 8000);
+      }
+
+      setInterval(createHeart, 400);
+
+      /* progress bar */
+
+      window.onscroll = function () {
+        let winScroll =
+          document.body.scrollTop || document.documentElement.scrollTop;
+        let height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        let scrolled = (winScroll / height) * 100;
+
+        document.getElementById("progress").style.width = scrolled + "%";
+      };
+    </script>
+
+    <!-- Welcome -->
+
+    <section>
+      <h1>Hello My Bachchaaaa ❤️</h1>
+
+      <p>
+        Helllooo myy lobbbb 🌸 This is for you, I know from a while i could not
+        do anything for you thats not who i am love because of all things
+        happening everything feels heavy but u are the only thing that keeps me
+        going love 🌸 Thank you for always believing in me and trusting me 🌸 I
+        made this for you thoda thoda bhul gya tha but i still manage to made it
+        for u 🌸 Scroll down my love 🌸
+      </p>
+
+      <p>Kuch nhi hoga terko mein huna baby ❤️</p>
+
+      <button
+        class="btn"
+        onclick="document.getElementById('letter').scrollIntoView()"
+      >
+        mujhe dabao hehe 🌸
+      </button>
+
+      <div class="scroll-down">⬇</div>
+    </section>
+
+    <!-- Letter -->
+
+    <section id="letter">
+      <h1>A letter for u baby 💌</h1>
+
+      <p id="typing"></p>
+
+      <div class="scroll-down">⬇</div>
+    </section>
+
+    <!-- Emotional cards -->
+
+    <section>
+      <h1>Niche dekho babyyyy………</h1>
+
+      <p>Tap a card love</p>
+
+      <div class="cards">
+        <div class="card" onclick="toggle(this)">
+          I want you to know
+          <div class="message">
+            I want you to know that you are not alone in anything i will always be there with you baby ❤️
+          </div>
+        </div>
+
+        <div class="card" onclick="toggle(this)">
+          when you feel sad
+          <div class="message">
+            when you feel sad always remember baby that smile of yours makes my world the most happiest it has ever been ❤️ 
+          </div>
+        </div>
+
+        <div class="card" onclick="toggle(this)">
+          when you feel alone
+          <div class="message">when you feel alone baby yaad rakhna there is a boy who wants to try everything in the world with you try different different foods do what you like with you watch reels with you sb kuch tere sath ❤️</div>
+        </div>
+
+        <div class="card" onclick="toggle(this)">
+          when you can't sleep
+          <div class="message">when you can't sleep love text me how you wanna build a future with me our home our dreams our gaming room our sex room hehe our naina our life text me how you wanna build our payara sa ghar and i will make it happen ❤️</div>
+        </div>
+      </div>
+
+      <div class="scroll-down">⬇</div>
+    </section>
+
+    <!-- Hug -->
+
+    <section>
+      <h1>Hug me babyyyyy 🤗</h1>
+
+      <p>Tap me</p>
+
+      <div class="hug" onclick="hug()">🤗</div>
+
+      <div class="hugText" id="hugText">
+        Imagine me hugging you tightly right now ❤️ Everything will be okay thik h mein huna ❤️ We
+        will figure everything out together ❤️
+      </div>
+
+      <div class="scroll-down">⬇</div>
+    </section>
+
+    <!-- Promises -->
+
+    <section>
+      <h1>My Promises To You</h1>
+
+      <div class="promise">
+        ❤️ I promise to stand beside you in every thing life throws at you, hmesha yaad rakhna just because you always did everything alone back then you dont have to do it now because rishu haina with you ❤️ sath milkar sb krlenge baby ❤️ 
+      </div>
+      <div class="promise">🌸 I promise your dreams matter to me baby and I will make every dreams of yours happen ❤️</div>
+      <div class="promise">🤍 I promise to always listen to your heart, jaisa bhi you feel love bta mujhe i will always listen to you i know i sometimes become a kid and do childish harkate i promised to become better for us for u and i will ❤️ your feeling matter to me baby ❤️</div>
+      <div class="promise">🌼 I promise we will face life together, tu akeli nhi hai mein huna your cutie patutii rishu hehe ❤️</div>
+      <div class="promise">
+        ❤️ I promise I will always make you smile khush rehna baby❤️
+      </div>
+
+      <div class="scroll-down">⬇</div>
+    </section>
+
+    <!-- Music -->
+
+    <section>
+      <h1>A line for you bachcha ❤️</h1>
+
+      <p>Poora sunna baby</p>
+
+      <audio controls loop>
+        <source src="gana.mp3" type="audio/mpeg" />
+      </audio>
+
+      <div class="scroll-down">⬇</div>
+    </section>
+
+    <!-- Future -->
+
+    <section>
+      <h1>Our New Chapter ❤️</h1>
+
+      <p>
+        Right now life feels uncertain i know baby, we both left our jobs. But I believe
+        something beautiful is waiting for us baby and you know love chasing what you want in life what you want to become there is nothing more beautifull than acheiving it baby and you will acheive it ❤️ mark my words ❤️ I promised you baby i will figure everything in my life you matter to me your happiness matters to me and I will build a life you will be proud of love ❤️ I know right now i got nothing no money no job it was always uncertain to begin with i was having a very unstable career but i wanna figure everything out and build a life where we are happy and safe ❤️ I will make it happen i promise u ❤️ 
+      </p>
+
+      <h1>I may do AI or anything baby but always remember the most important thing will always be</h1>
+
+      <h1>❤️ Us ❤️</h1>
+
+      <div class="scroll-down">⬇</div>
+    </section>
+
+    <!-- Video Surprise -->
+
+    <section id="surprise">
+      <h1>A special msg for you baby ❤️</h1>
+
+      <p>
+        Volume full krlena and dekhna thik h love ❤️
+      </p>
+
+      <button class="btn videoBtn" onclick="showVideo()">
+        💌 Click me bachcha
+      </button>
+
+      <div class="videoBox" id="videoBox">
+        <video controls>
+          <source src="VID.mp4" type="video/mp4" />
+        </video>
+
+        <br />
+
+        
+      </div>
+    </section>
+
+    <script>
+      /* typing letter */
+
+      const text = `I know the past days have been difficult baby you are not feeling well and we both resigned and ghr mein itna sab hua love i am truly sorry for that love, i will always choose u no matter what love u are my family baby my sb kuch i know i act dumb kbhi kbhi and terko sad kra deta hu i'm sorry baby i am ur rishu always will be ❤️ hum dono ne resign de dia and i know uncertain lgta love but yaad rakhna when we both have each other we will make it ❤️ I beleive in you baby ❤️ i really do and i know you will ace everything you touch ❤️ you are gonna ace that exam and get that degree ❤️ you gonna get into that college you always wanted ❤️ you gonna study further ❤️ dont worry about how it will turn out thik h whatever will happen will happen for the best ❤️ beleive in me and yourself thik h ❤️ meri pyari baby haina tu ❤️`;
+
+      let i = 0;
+
+      function type() {
+        if (i < text.length) {
+          document.getElementById("typing").innerHTML += text.charAt(i);
+
+          i++;
+
+          setTimeout(type, 35);
+        }
+      }
+
+      type();
+
+      /* card toggle */
+
+      function toggle(card) {
+        const msg = card.querySelector(".message");
+
+        msg.style.display = msg.style.display === "block" ? "none" : "block";
+      }
+
+      /* hug */
+
+      function hug() {
+        document.getElementById("hugText").style.display = "block";
+      }
+
+      /* promise animation */
+
+      const promises = document.querySelectorAll(".promise");
+
+      window.addEventListener("scroll", () => {
+        promises.forEach((p) => {
+          const top = p.getBoundingClientRect().top;
+
+          if (top < window.innerHeight - 100) {
+            p.classList.add("show");
+          }
+        });
+      });
+
+      /* show video */
+
+      function showVideo() {
+        const box = document.getElementById("videoBox");
+
+        box.style.display = "block";
+
+        box.scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+    </script>
+  </body>
+</html>
